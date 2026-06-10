@@ -1,43 +1,60 @@
 # DC-1 Drupalgeddon2 Security Assessment Lab
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Academic Project](https://img.shields.io/badge/Purpose-Academic%20Learning-blue.svg)](README.md)
+[![Lab Environment](https://img.shields.io/badge/Environment-Isolated%20Lab-green.svg)](README.md)
+
 > **Academic cybersecurity project by Sidhant Chaurasiya**  
 > A controlled lab investigation of the DC-1 vulnerable virtual machine, demonstrating how an exposed Drupal 7 application can lead to remote code execution, credential discovery, account manipulation, and Linux privilege escalation.
 
 ---
 
-## Repository Name Suggestions
+## Table of Contents
 
-Recommended repo name:
+- [Quick Summary](#quick-summary)
+- [Project Overview](#project-overview)
+- [Project Files](#project-files)
+- [Lab Environment](#lab-environment)
+- [Assessment Scope](#assessment-scope)
+- [Attack Chain](#high-level-attack-chain)
+- [Methodology](#methodology)
+- [MITRE ATT&CK Mapping](#mitre-attck-mapping)
+- [Key Findings](#key-findings)
+- [Defensive Recommendations](#defensive-recommendations)
+- [Learning Outcomes](#learning-outcomes)
+- [Repository Structure](#repository-structure)
+- [How to Use](#how-to-use-this-repository)
+- [Disclaimer](#disclaimer)
+- [Author](#author)
 
-**`dc1-drupalgeddon2-attack-chain`**
+---
 
-Other good options:
+## Quick Summary
 
-- `dc1-vulnhub-security-assessment`
-- `drupalgeddon2-lab-walkthrough`
-- `dc1-full-attack-chain-analysis`
-- `vulnhub-dc1-penetration-test-report`
-- `dc1-mitre-attack-defense-mapping`
+This repository documents a complete attack chain analysis of the **DC-1 VulnHub machine**, demonstrating how:
+
+1. An **unauthenticated remote code execution vulnerability** (Drupalgeddon2/CVE-2018-7600) in Drupal 7 provides initial access
+2. **Configuration file exposure** leads to database credential recovery
+3. **Database manipulation** enables authentication bypass and account takeover
+4. **Misconfigured SUID binaries** facilitate privilege escalation to root
+
+**Ethical Notice:** All testing was performed only in a controlled, isolated lab environment for academic purposes. No real-world systems were targeted.
 
 ---
 
 ## Project Overview
 
-This project documents a full security assessment of the **DC-1 VulnHub machine** in an isolated lab environment. The assessment focuses on a vulnerable **Drupal 7** web application affected by **Drupalgeddon2 / CVE-2018-7600**, showing how one exposed public-facing application can become the starting point for a complete compromise chain.
+This project documents a full security assessment of the **DC-1 VulnHub machine**, a deliberately vulnerable Linux system running Drupal 7. The assessment shows how a single critical vulnerability in a public-facing web application can become the entry point for a complete system compromise chain.
 
-The project includes:
+### Key Investigation Areas
 
-- Reconnaissance and host discovery
-- Service enumeration
-- Drupal vulnerability identification
-- Remote code execution analysis
-- Credential discovery from application configuration
-- Database-level authentication bypass/account manipulation
-- Privilege escalation through misconfigured SUID binaries
-- MITRE ATT&CK mapping
-- Defensive recommendations and mitigation strategies
+- **Reconnaissance & Network Mapping** — Identifying target and exposed services
+- **Vulnerability Identification** — CVE-2018-7600 (Drupalgeddon2) analysis
+- **Exploitation & Code Execution** — Demonstrating unauthenticated RCE
+- **Post-Exploitation** — Credential discovery and lateral movement
+- **Privilege Escalation** — Leveraging misconfigured SUID binaries to reach root
+- **Defensive Analysis** — MITRE ATT&CK mapping and hardening recommendations
 
-> **Ethical Notice:** This project was completed only in a controlled, isolated, host-only lab environment for academic learning. No real-world systems were targeted.
 
 ---
 
@@ -272,28 +289,47 @@ This project demonstrates:
 
 ---
 
-## How to Use This Repository
+## Repository Structure
 
-This repository is intended for:
-
-- Academic cybersecurity coursework
-- Portfolio demonstration
-- Ethical hacking lab documentation
-- MITRE ATT&CK learning
-- Defensive security analysis practice
-
-Suggested repository structure:
-
-```text
+```
 dc1-drupalgeddon2-attack-chain/
-├── README.md
-├── sid_report.pdf
-├── DC-1_Full_Attack_Chain.pptx
-└── evidence/
-    └── screenshots/
+├── README.md                           # Project overview and methodology
+├── LICENSE                             # MIT License
+├── CONTRIBUTING.md                     # Contribution guidelines
+├── CODE_OF_CONDUCT.md                  # Community standards
+│
+├── sid_report.pdf                      # Full security assessment report
+├── sid_report.docx                     # Report source (Word format)
+├── dc1.docx                            # Additional documentation
+├── DC-1_Full_Attack_Chain.pptx         # Presentation deck
+│
+└── evidence/                           # Artifacts and supporting materials
+    └── screenshots/                    # Lab screenshots (to be added)
 ```
 
-> If screenshots are added later, place them inside `evidence/screenshots/` and reference them from the report or README.
+---
+
+---
+
+## How to Use This Repository
+
+### For Students & Researchers
+
+This repository is ideal for:
+
+- **Academic cybersecurity coursework** — Study a real-world penetration test workflow
+- **Portfolio demonstration** — Show employers your security investigation skills
+- **Lab documentation** — Reference how to document findings professionally
+- **MITRE ATT&CK learning** — See practical technique mapping in action
+- **Defensive security practice** — Understand attack paths and hardening strategies
+
+### Suggested Workflow
+
+1. Read this **README** for context and the attack chain overview
+2. Review the **sid_report.pdf** for the full technical assessment
+3. Study the **attack chain diagram** in the presentation (DC-1_Full_Attack_Chain.pptx)
+4. Examine the **MITRE ATT&CK mapping** and **defensive recommendations** sections
+5. Reference the **evidence/screenshots/** folder for lab artifacts (add your own if reproducing)
 
 ---
 
